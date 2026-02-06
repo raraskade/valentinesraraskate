@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine? 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: linear-gradient(135deg, #ff9ec4, #ffcce0);
+        overflow: hidden;
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 120px;
+        font-size: 50px;
+        color: white;
+        animation: floatText 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatText {
+        from { transform: translateY(0px); }
+        to { transform: translateY(-10px); }
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 20px;
+        margin: 20px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .yes-btn {
+        background-color: #ff4d88;
+        color: white;
+        box-shadow: 0 0 15px #ff4d88;
+    }
+
+    .yes-btn:hover {
+        transform: scale(1.2);
+        box-shadow: 0 0 25px #ff1a66;
+    }
+
+    .no-btn {
+        background-color: white;
+        color: #ff4d88;
+        position: absolute;
+    }
+
+    #bunnyContainer {
+        display: none;
+        margin-top: 30px;
+        animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.5); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    img {
+        width: 350px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px white;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 20px;
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Will you be my Valentine? 💕</h1>
+
+<button class="yes-btn" onclick="showLove()">Yes 💖</button>
+<button class="no-btn" id="noBtn">No 😢</button>
+
+<div id="bunnyContainer">
+    <h1>YAYYYY!!! I LOVE YOU CHINNU🥰🐰</h1>
+    <img src="images/bunny.jpg">
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 100);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function showLove() {
+
+    document.getElementById("question").innerHTML = "You made me the happiest person ever 💕";
+
+    document.querySelector(".yes-btn").style.display = "none";
+    document.querySelector(".no-btn").style.display = "none";
+
+    document.getElementById("bunnyContainer").style.display = "block";
+
+    createHearts();
+}
+
+function createHearts() {
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+
+        heart.innerHTML = "💖";
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+
+    }, 300);
+}
+
+</script>
+
+</body>
+</html>
